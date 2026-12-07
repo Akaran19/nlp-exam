@@ -1,4 +1,4 @@
 raw.jsonl
 cache/
 *.log
-step_embeddings.npy
+step_embeddings*.npy
