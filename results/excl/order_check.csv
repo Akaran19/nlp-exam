@@ -1,0 +1,3 @@
+source,step_distance,step_distance_shuffled,real - shuffled
+human,0.792,0.894,-0.102
+model,0.797,0.898,-0.101

@@ -1,0 +1,5 @@
+metric,problems,human (median),model (median),human > model (share of problems),Wilcoxon p
+explore_share,42,0.317,0.707,0.119,0.0
+step_distance,42,0.816,0.823,0.381,0.465
+novelty,42,0.623,0.527,0.738,0.0
+n_words,42,1355.5,1814.5,0.19,0.0

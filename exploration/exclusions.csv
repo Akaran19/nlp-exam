@@ -1,0 +1,9 @@
+hash,pilot_id,reason,human,qwq,explanation,evidence
+bdbf3165eb,5,wrong_answer,wrong,wrong,"Both give a in {0, 1}; every perfect square works, e.g. f(x) = 2*floor(x) gives a = 4",derivation + numerical check; OpenMathReasoning (AoPS-extracted answer)
+f9018af308,8,wrong_answer,correct,wrong,QwQ omits the constant solution f = 1,substitution
+d1be388b1b,11,wrong_answer,wrong,correct,"Human lists 3 triples; (0, y, 2^y) is a solution for every y",substitution
+4b3a6eac93,13,wrong_answer,incomplete,incomplete,"Both list 4 pairs; others exist, e.g. (-8, -18) and (-81, -18)",brute-force search
+e9c156cd90,28,wrong_answer,correct,wrong,QwQ excludes boards with both sides odd > 1; the impossible boards are those with both sides even,brute-force search; IMO Shortlist 1998 C7
+4ee64aa5c0,31,faulty_question,n/a,n/a,"Dataset omits 'with D between A and E'; both answer 10, valid without the condition (official answer 18)",AIME I 2012 Problem 12 + numerical check
+da39e5a7d2,41,faulty_question,n/a,n/a,"Never says the numbers are integers, so every positive a works; the solutions assume different readings",substitution
+6e85bcf0c2,46,wrong_answer,wrong,wrong,One of the human's three solutions fails the second equation; two of QwQ's three do,numerical check; OpenMathReasoning (AoPS-extracted answer)

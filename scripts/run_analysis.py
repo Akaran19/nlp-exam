@@ -1,4 +1,8 @@
-"""Run the full analysis and write tables and figures to results/."""
+"""Run the full analysis.
+
+Default: without the problems in exploration/exclusions.csv, written to results/excl/.
+--all-problems: all 50 problems (robustness check), written to results/.
+"""
 import sys
 from pathlib import Path
 
@@ -9,6 +13,7 @@ sys.path.insert(0, str(ROOT))
 
 from exploration import plots
 from exploration.data import load_solutions
+from exploration.exclusions import drop_excluded
 from exploration.markers import add_marker_features
 from exploration.stats import order_check, paired_comparison
 from exploration.steps import add_steps, explode_steps
@@ -16,12 +21,17 @@ from exploration.trajectory import add_trajectory_metrics, fit_tfidf
 
 
 def main():
-    out = ROOT / "results"
-    out.mkdir(exist_ok=True)
+    all_problems = "--all-problems" in sys.argv
+    out = ROOT / "results" if all_problems else ROOT / "results" / "excl"
+    out.mkdir(parents=True, exist_ok=True)
     rng = np.random.default_rng(42)
     plots.set_style()
 
-    df = add_marker_features(add_steps(load_solutions()))
+    df = load_solutions()
+    if not all_problems:
+        df = drop_excluded(df)
+    print(df["problem_id"].nunique(), "problems")
+    df = add_marker_features(add_steps(df))
     steps = explode_steps(df)
     _, X = fit_tfidf(steps["text"])
     print(f"{X.shape[0]} steps x {X.shape[1]} vocabulary terms")
