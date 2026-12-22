@@ -218,3 +218,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+.claude/worktrees/
+__pycache__/
+.DS_Store
+*.npy
